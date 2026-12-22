@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For my precious mimi 🌙</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#141033,#2b1450 55%,#4a1d5e);color:#fff7fb;min-height:100vh;overflow-x:hidden}
+.star{position:fixed;background:#fff;border-radius:50%;opacity:.8;animation:tw 2.6s infinite alternate;pointer-events:none}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:rise linear forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-115vh) rotate(24deg);opacity:0}}
+main{max-width:680px;margin:0 auto;padding:28px 18px 70px;text-align:center;position:relative;z-index:2}
+.moon{font-size:92px;cursor:pointer;display:inline-block;animation:float 3.4s ease-in-out infinite;filter:drop-shadow(0 0 26px #ffe9a8)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+h1{font-size:2.25rem;margin:.25em 0}.sub{opacity:.92;font-style:italic}
+button{background:linear-gradient(135deg,#ff5f9e,#ffb3d1);color:#43102b;border:0;border-radius:999px;padding:15px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 8px 26px #0007;margin:10px 4px}
+button:active{transform:scale(.97)}
+.card{display:none;text-align:left;background:#fff8f2;color:#43203a;border-radius:24px;padding:26px 24px;margin:22px 0;box-shadow:0 18px 45px #0008;line-height:1.72;font-size:1.07rem;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card h2{text-align:center;color:#a51f63;margin-top:0}
+.big{text-align:center;font-size:1.55rem;color:#a51f63;font-weight:700}
+#reaction{min-height:2em;font-size:1.15rem;color:#ffd7ea}
+#final{display:none}.hold{font-size:84px;cursor:pointer;user-select:none;-webkit-user-select:none;display:inline-block}
+.small{opacity:.85;font-size:.92rem}
+</style></head><body>
+<main>
+<div class="moon" id="moon" title="open">🌙</div>
+<h1>For my precious mimi 🦋</h1>
+<p class="sub">A winter-morning letter, under the same moon ✨</p>
+<p id="reaction">Tap the moon, my love 💌</p>
+<button id="openBtn">Open my letter 💖</button>
+
+<section class="card" id="c1"><h2>Good morning, my beloved wife ☀️</h2>
+<p>My precious mimi,</p>
+<p>This morning is cold and quiet here, but my heart is warm because I think of you. Before my day really begins, I thank God for you. You are not a small part of my life. You are a gift I protect in my prayers, in my plans, and in my heart.</p>
+<p>When you wake up, I want my love to be near you like a soft blanket: gentle, safe, and always there. May God bless your day, your smile, your health, and every step you take today. 🙏</p>
+<button data-next="c2">Keep reading 💌</button></section>
+
+<section class="card" id="c2"><h2>You are safe with me 🏰</h2>
+<p>Je t'aime, mimi. Te iubesc mult. I love you more than yesterday, and tomorrow I will love you even more.</p>
+<p>I want to be your fortress: a place where your heart can rest, where nobody can hurt your peace, where you can be yourself and still be loved completely. Hold my hand in your heart today. I am not leaving. I am not going anywhere without you in my future.</p>
+<p>One day I want us to pray together, read the Bible together, laugh in our own home, and thank God side by side for every hard day He carried us through. 📖</p>
+<button data-next="c3">One more page 🌸</button></section>
+
+<section class="card" id="c3"><h2>Thank you for existing 🥹</h2>
+<p>Thank you for your voice in my days, for your patience, for your beautiful heart, and for choosing to stay close to me. You make ordinary mornings feel special. Even far away, you are the person my heart runs to first.</p>
+<p>So today, please remember this: you are loved, you are precious, you are protected in my prayers, and you are my beloved wife in my heart — today, tomorrow, and always. 💍</p>
+<p class="big">I love you, mimi. Forever. ❤️</p>
+<p style="text-align:right">— your Joshua 🫂</p>
+<button id="surprise">Press for a surprise 🎁</button>
+<div id="final"><div class="hold" id="holdHeart">❤️</div>
+<p class="small">Hold the heart for a little moment…</p>
+<p class="big" id="finalText"></p></div>
+</section>
+</main>
+<script>
+for(let i=0;i<70;i++){let s=document.createElement('div');s.className='star';let z=1+Math.random()*2.5;s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}
+const reaction=document.getElementById('reaction');let timer;
+function say(t){reaction.textContent=t;clearTimeout(timer);timer=setTimeout(()=>reaction.textContent='💖',4200)}
+function hearts(n){const e=['❤️','💖','💗','🦋','✨','🌸'];for(let i=0;i<n;i++){let h=document.createElement('div');h.className='heart';h.textContent=e[i%e.length];h.style.left=Math.random()*96+'vw';h.style.fontSize=(18+Math.random()*30)+'px';h.style.animationDuration=(3.5+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)}}
+function openLetter(){document.getElementById('c1').style.display='block';document.getElementById('openBtn').style.display='none';say('This letter is only for you, precious 💌');hearts(18);document.getElementById('c1').scrollIntoView({behavior:'smooth'})}
+document.getElementById('openBtn').onclick=openLetter;
+document.getElementById('moon').onclick=openLetter;
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{let n=document.getElementById(b.dataset.next);n.style.display='block';b.style.display='none';say('My love grows with every page 💗');hearts(14);n.scrollIntoView({behavior:'smooth'})});
+document.getElementById('surprise').onclick=e=>{document.getElementById('final').style.display='block';e.target.style.display='none';hearts(30);say('Almost there, my beloved wife 🥹')};
+let hold;
+const hh=document.getElementById('holdHeart');
+function startHold(){hold=setTimeout(()=>{document.getElementById('finalText').textContent='my beloved wife 💍❤️';hearts(60);say('Forever yours, mimi 💖')},900)}
+hh.addEventListener('pointerdown',startHold);hh.addEventListener('pointerup',()=>clearTimeout(hold));hh.addEventListener('pointerleave',()=>clearTimeout(hold));
+</script></body></html>
